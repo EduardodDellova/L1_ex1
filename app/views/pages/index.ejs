@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista 1 Exercício 1</title>
+</head>
+<body>
+
+    <h1>Classificação de Nadadores</h1>
+
+
+
+    <% let erroValidacao = {"idade": ""};
+       let msgErro = { "idade": ""}; 
+       if (erros) {
+
+       erros.errors.forEach(function(erro) {
+        
+        if (erro.path == "idade") {
+            erroValidacao.idade = "erro"; 
+            msgErro.idade = erro.msg 
+        }
+       }
+    ) 
+}
+        %> 
+       
+       
+    
+    <form action="/classificar" method="post">
+        <label for="idade">Digite sua idade:</label> <br>
+        <input type="text" name="idade" id="idade" value="<%= valores.idade %>" class="<%= erroValidacao.idade %>"> <br>
+        <span><%= msgErro.idade %></span>
+        <button type="submit">classificar</button>
+     </form>
+
+    <% 
+     if(resultado){
+        // com dados de retorno
+        %>
+        <h2>Categoria: <%= resultado.categoria %></h2>
+        <%
+     }else{
+        //sem dados de retorno
+        %>
+            <h2>Não temos retorno</h2>
+        <%
+     }
+    %>
+
+
+</body>
+</html>
